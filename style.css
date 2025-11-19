@@ -1,0 +1,53 @@
+body {
+  margin: 1;
+  font-family: Georgia, Times, 'Times New Roman', serif;
+}
+
+.box {
+  padding: 30px;
+  border: 1px solid #000000;
+  background-color: #e8e8e8;
+}
+.stylesheet {
+  display: grid;
+  grid-template-areas:
+      "sidebar header"  
+      "sidebar main"
+      "sidebar footer";
+  grid-template-columns: 140px 1fr;
+  gap: 7px;
+  height: 100px;
+  padding: 15px;
+}
+
+.sidebar { grid-area: sidebar; }
+.header { grid-area: header; }
+.main-content { grid-area: main; }
+.footer { grid-area: footer; }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.col-6 {
+  flex: 1 1 calc(50% - 10px);
+  background: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .stylesheet {
+      grid-template-areas:
+          "header"
+          "sidebar"
+          "main"
+          "footer";
+      grid-template-columns: 1fr;
+      height: auto;
+  }
+
+  .col-6 {
+      flex: 1 1 100%;
+  }
+}
